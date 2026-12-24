@@ -455,6 +455,46 @@ def cat():
 def foreground():
     garland(30, 500, 26, 54)
     garland(524, 994, 26, 54)
+    # tiny mouse witness, caught snacking while the baker works in secret
+    curve([(58, 962), (30, 944), (34, 914), (58, 900)], 6, C('#c98f92'))
+    ellipse(112, 940, 54, 34, C('#8d929e'))
+    ellipse(126, 932, 42, 27, C('#a7adb8'))
+    circle(160, 912, 30, C('#a7adb8'))
+    circle(140, 884, 17, C('#8d929e'))
+    circle(140, 884, 9, C('#e8a7b4'))
+    poly([(182, 900), (214, 920), (184, 932)], C('#b7bdc7'))
+    circle(212, 920, 6, C('#d96b7e'))
+    circle(166, 906, 6, INK)
+    circle(168, 904, 2, C('#ffffff'))
+    line(196, 924, 226, 916, 3, C('#e8e2d4'))
+    line(196, 930, 224, 934, 3, C('#e8e2d4'))
+    poly([(132, 888), (164, 852), (188, 892)], RED)
+    rrect(126, 882, 68, 14, 7, FLOUR)
+    circle(166, 850, 11, FLOUR)
+    ellipse(150, 954, 24, 12, C('#c98a4b'))
+    circle(142, 950, 3, CREAM); circle(158, 950, 3, RED)
+    ellipse(92, 972, 30, 8, C('#e8dcc4'))
+    # festive bunting strung along both visible ends of the counter front
+    for x0, x1 in ((64, 316), (592, 962)):
+        pts = [(x0 + (x1 - x0) * i / 24,
+                736 + 26 * 4 * (i / 24) * (1 - i / 24)) for i in range(25)]
+        curve(pts, 4, C('#f3e2c2'))
+        flag_cols = (RED, GREEN, GOLD, C('#e86a92'))
+        for i in range(7):
+            t = (i + 0.5) / 7
+            fx = x0 + (x1 - x0) * t
+            fy = 736 + 104 * t * (1 - t)
+            poly([(fx - 15, fy), (fx + 15, fy), (fx, fy + 34)],
+                 flag_cols[i % len(flag_cols)])
+    # warm steam curls rising from the fresh cake and gingerbread house
+    for sx, sy in ((176, 612), (208, 606), (838, 604)):
+        curve([(sx, sy), (sx - 10, sy - 22), (sx + 10, sy - 42),
+               (sx - 4, sy - 62)], 5, C('#f7ead2'))
+    # golden sparkles around the baker's hat pom-pom for a caught-in-the-act glint
+    for sx, sy, sr in ((688, 262, 13), (716, 318, 9), (664, 348, 8)):
+        line(sx - sr, sy, sx + sr, sy, 4, GOLD)
+        line(sx, sy - sr, sx, sy + sr, 4, GOLD)
+        circle(sx, sy, 4, C('#fff3d6'))
     # flour paw-print trail across the floor toward the oven
     for x, y, s in ((610, 922, 1.0), (676, 896, 0.95), (736, 922, 0.9),
                     (796, 896, 0.85), (852, 920, 0.8)):
